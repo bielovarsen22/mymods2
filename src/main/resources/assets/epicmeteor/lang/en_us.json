@@ -1,0 +1,7 @@
+{
+  "key.categories.epicmeteor": "Epic Fight: Meteor",
+  "key.epicmeteor.cast": "Meteor",
+  "entity.epicmeteor.meteor": "Meteor",
+  "message.epicmeteor.battle_mode": "Switch to Epic Fight mode first",
+  "message.epicmeteor.cooldown": "Meteor is recharging: %s s"
+}

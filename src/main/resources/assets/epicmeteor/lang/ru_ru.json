@@ -1,0 +1,7 @@
+{
+  "key.categories.epicmeteor": "Epic Fight: Метеорит",
+  "key.epicmeteor.cast": "Метеорит",
+  "entity.epicmeteor.meteor": "Метеорит",
+  "message.epicmeteor.battle_mode": "Сначала включи боевой режим Epic Fight",
+  "message.epicmeteor.cooldown": "Метеорит перезаряжается: %s с"
+}

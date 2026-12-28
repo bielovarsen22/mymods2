@@ -1,0 +1,37 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+group = 'ua.epicmeteor'
+version = '1.0.0'
+base.archivesName = 'epicmeteor-mc1.20.1-forge'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client { workingDirectory project.file('run') }
+        server { workingDirectory project.file('run'); arg '--nogui' }
+        configureEach {
+            // Epic Fight uses mixins with SRG names, a dev run has to remap them
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods { epicmeteor { source sourceSets.main } }
+        }
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.4'
+    implementation fg.deobf("maven.modrinth:epic-fight:${epicfight_version}")
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar.finalizedBy 'reobfJar'
