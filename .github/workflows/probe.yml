@@ -1,0 +1,11 @@
+name: probe
+on: { push: { branches: [probe] } }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sfg 'https://api.modrinth.com/v2/project/epic-fight/version?game_versions=["1.20.1"]&loaders=["forge"]' \
+            | jq -r '.[:6][] | "VER \(.version_number) | id \(.id) | \([.files[].filename] | join(", "))"'
+          echo META
+          curl -s https://api.modrinth.com/maven/maven/modrinth/epic-fight/maven-metadata.xml | grep '20\.15' || true
